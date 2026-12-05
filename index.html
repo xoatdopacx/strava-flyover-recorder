@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strava Flyover Video Recorder</title>
+    <meta name="description" content="Ghi lại video 3D Flyover từ Strava thành file video tải về được">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-badge">
+            <svg viewBox="0 0 42 59" width="20" height="28" xmlns="http://www.w3.org/2000/svg">
+                <path d="M29.27 43.57L24.15 33.49L16.53 33.5L29.27 58.43L42 33.49H34.38L29.27 43.57Z" fill="#F9A77F"/>
+                <path d="M17.18 19.95L24.15 33.49H34.38L17.18 0L0 33.49H10.24L17.18 19.95Z" fill="#fc5200"/>
+            </svg>
+            <span>Flyover Recorder</span>
+        </div>
+        <h1>Tải Video <span class="gradient-text">Strava Flyover</span></h1>
+        <p class="hero-desc">Ghi lại animation 3D Flyover từ Strava thành file video .webm tải về được</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Step 1: Input URL -->
+        <section class="card step-card" id="step1">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div>
+                    <h2>Dán link Strava</h2>
+                    <p>Dán URL hoạt động Strava hoặc link Flyover</p>
+                </div>
+            </div>
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                    <input type="url" id="stravaUrl" placeholder="https://www.strava.com/activities/..." autocomplete="off">
+                    <button class="btn-clear" id="btnClear" title="Xóa">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <button class="btn-primary" id="btnParse">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                    Tiếp tục
+                </button>
+            </div>
+            <div class="error-msg" id="errorMsg"></div>
+            <div class="result-info" id="resultInfo"></div>
+        </section>
+
+        <!-- Step 2: Choose Method -->
+        <section class="card step-card hidden" id="step2">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div>
+                    <h2>Mở Flyover & Ghi hình</h2>
+                    <p>Chọn một trong hai cách bên dưới</p>
+                </div>
+            </div>
+
+            <!-- Method Tabs -->
+            <div class="method-tabs">
+                <button class="tab active" data-tab="auto">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Tự động (Bookmarklet)
+                </button>
+                <button class="tab" data-tab="manual">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                    Thủ công (Console)
+                </button>
+            </div>
+
+            <!-- Method: Auto (Bookmarklet) -->
+            <div class="method-content active" id="tab-auto">
+                <div class="instruction-steps">
+                    <div class="instruction">
+                        <div class="inst-num">A</div>
+                        <div class="inst-content">
+                            <h3>Kéo nút này lên thanh Bookmarks</h3>
+                            <p>Kéo thả (drag & drop) nút bên dưới lên thanh bookmark của trình duyệt</p>
+                            <div class="bookmarklet-container">
+                                <a class="bookmarklet-btn" id="bookmarkletBtn" href="#" title="Kéo lên thanh bookmark">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                                        <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+                                    </svg>
+                                    🎬 Record Flyover
+                                </a>
+                                <div class="drag-hint">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+                                        <path d="M5 9l4-4 4 4"/><path d="M9 5v14"/>
+                                    </svg>
+                                    Kéo lên bookmark bar
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instruction">
+                        <div class="inst-num">B</div>
+                        <div class="inst-content">
+                            <h3>Mở trang Flyover</h3>
+                            <p>Nhấn nút bên dưới để mở trang Strava Flyover</p>
+                            <button class="btn-secondary" id="btnOpenFlyover">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                                Mở Strava Flyover
+                            </button>
+                        </div>
+                    </div>
+                    <div class="instruction">
+                        <div class="inst-num">C</div>
+                        <div class="inst-content">
+                            <h3>Bấm bookmark để ghi hình</h3>
+                            <p>Khi trang Flyover đã load xong, nhấn vào bookmark <strong>"🎬 Record Flyover"</strong> trên thanh bookmark. Một overlay ghi hình sẽ xuất hiện. Nhấn <strong>Play</strong> trên flyover, rồi nhấn <strong>"Dừng & Tải"</strong> khi xong.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Method: Manual (Console) -->
+            <div class="method-content" id="tab-manual">
+                <div class="instruction-steps">
+                    <div class="instruction">
+                        <div class="inst-num">A</div>
+                        <div class="inst-content">
+                            <h3>Mở trang Flyover</h3>
+                            <button class="btn-secondary" id="btnOpenFlyover2">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                                Mở Strava Flyover
+                            </button>
+                        </div>
+                    </div>
+                    <div class="instruction">
+                        <div class="inst-num">B</div>
+                        <div class="inst-content">
+                            <h3>Mở Console</h3>
+                            <p>Trên trang Flyover, nhấn <kbd>F12</kbd> (hoặc <kbd>⌘ + ⌥ + J</kbd> trên Mac) → chuyển sang tab <strong>Console</strong></p>
+                        </div>
+                    </div>
+                    <div class="instruction">
+                        <div class="inst-num">C</div>
+                        <div class="inst-content">
+                            <h3>Dán script và Enter</h3>
+                            <p>Copy đoạn code bên dưới, dán vào Console, nhấn Enter</p>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>JavaScript</span>
+                                    <button class="btn-copy" id="btnCopyScript">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                        </svg>
+                                        <span id="copyText">Copy</span>
+                                    </button>
+                                </div>
+                                <pre><code id="scriptCode"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instruction">
+                        <div class="inst-num">D</div>
+                        <div class="inst-content">
+                            <h3>Ghi hình & Tải video</h3>
+                            <p>Overlay ghi hình sẽ xuất hiện. Nhấn Play trên flyover, rồi nhấn <strong>"Dừng & Tải"</strong> khi animation kết thúc. Video .webm sẽ tự động tải về.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips -->
+        <section class="card tips-card hidden" id="tipsCard">
+            <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                Mẹo
+            </h3>
+            <ul>
+                <li>Đợi flyover load hoàn toàn (hết spinner) trước khi bắt đầu ghi</li>
+                <li>Nhấn Play trên Strava <strong>sau khi</strong> bắt đầu ghi hình để không bị mất đoạn đầu</li>
+                <li>Video sẽ được tải dưới dạng <code>.webm</code> — bạn có thể convert sang MP4 bằng các tool online</li>
+                <li>Nếu Chrome chặn bookmarklet, hãy dùng cách <strong>Thủ công (Console)</strong></li>
+                <li>Chất lượng video phụ thuộc vào kích thước cửa sổ trình duyệt — phóng to để có video đẹp hơn</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made for Strava athletes 🚴‍♂️ • Không lưu trữ dữ liệu • Mọi thứ chạy trên trình duyệt của bạn</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
